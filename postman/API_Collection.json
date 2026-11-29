@@ -1,0 +1,25 @@
+{
+  "info": {
+    "name": "Daily Counter Demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Allocate three names",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"imageCount\":3}"
+        },
+        "url": "http://localhost:8080/api/mandates/image-names"
+      }
+    }
+  ]
+}
