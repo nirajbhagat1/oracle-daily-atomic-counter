@@ -1,6 +1,9 @@
 # Oracle Daily Atomic Counter
 
-Educational Java 17 / Spring Boot 3 demo of daily, atomic batch allocation of image filenames. All data and naming conventions are generic. This is not a production banking application.
+Educational Java 11 / Spring Boot 2.7.18 demo of daily, atomic batch allocation of image filenames. All data and naming conventions are generic. This is not a production banking application.
+
+## Compatibility
+Spring Boot 3 requires Java 17+. This demo uses Spring Boot 2.7.18 for Java 11 compatibility. Spring Boot 2.7 is no longer under open-source support; use an organization-approved supported runtime and dependencies for production.
 
 ## How it works
 A request asks for 2 or 3 filenames. The Oracle procedure atomically increments the row for the business date and returns the upper end of the reserved range. Java calculates the first number as last - count + 1. The allocation transaction commits before the names are returned. Concurrent requests and separate application instances using the same database therefore receive disjoint ranges. Gaps are permitted, and retries can reserve new ranges. A new date gets a new row; no reset scheduler is necessary.
@@ -8,7 +11,7 @@ A request asks for 2 or 3 filenames. The Oracle procedure atomically increments 
 Example: last counter 100, request A allocates 3 (101–103), request B allocates 2 (104–105). Order depends on lock acquisition, not HTTP arrival time.
 
 ## Run locally
-1. Install Java 17+, Maven and an Oracle database. Create a dedicated demo schema with permission to create tables and procedures.
+1. Install Java 11, Maven and an Oracle database. Create a dedicated demo schema with permission to create tables and procedures.
 2. Run database/create_table.sql and database/atomic_counter_procedure.sql in that schema using SQLcl or SQL*Plus (or SQL Developer Run Script).
 3. Set DB_URL (for example jdbc:oracle:thin:@//localhost:1521/FREEPDB1), DB_USER and DB_PASSWORD in your environment.
 4. Run mvn spring-boot:run.

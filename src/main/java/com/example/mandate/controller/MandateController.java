@@ -12,8 +12,8 @@ public class MandateController {
     public MandateController(MandateService service) { this.service = service; }
     @PostMapping("/image-names")
     public MandateResponse allocate(@RequestBody MandateRequest request) {
-        if (request == null || request.imageCount() < 2 || request.imageCount() > 3)
+        if (request == null || request.getImageCount() < 2 || request.getImageCount() > 3)
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "2–3 images required");
-        return service.generateImageNames(request.imageCount());
+        return service.generateImageNames(request.getImageCount());
     }
 }
